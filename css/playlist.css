@@ -1,0 +1,100 @@
+/* ==========================================
+   Playlist Panel
+========================================== */
+
+#playlist-panel{
+
+    position:fixed;
+
+    right:40px;
+    top:50%;
+
+    transform:translateY(-50%) translateX(120%);
+
+    width:360px;
+    height:640px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:28px;
+
+    box-shadow:
+        0 0 20px rgba(168,207,255,.12),
+        0 0 40px rgba(200,183,255,.10);
+
+    transition:.35s ease;
+
+    overflow:hidden;
+
+}
+
+/* 열렸을 때 */
+
+#playlist-panel.open{
+
+    transform:
+        translateY(-50%)
+        translateX(0);
+
+}
+
+/* 제목 */
+
+#playlist-title{
+
+    padding:22px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+/* 리스트 */
+
+#playlist-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:0 18px 18px;
+
+    overflow-y:auto;
+
+    height:calc(100% - 70px);
+
+}
+
+/* 한 곡 */
+
+.playlist-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:12px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.05);
+
+    transition:.2s;
+
+}
+
+.playlist-item:hover{
+
+    background:rgba(255,255,255,.10);
+
+}

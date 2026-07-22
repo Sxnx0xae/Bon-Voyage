@@ -1,0 +1,265 @@
+/* ==========================================
+   Player Container
+========================================== */
+
+#player-container{
+
+    position:fixed;
+
+    left:40px;
+    bottom:40px;
+
+    width:700px;
+
+    padding:22px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:28px;
+
+    box-shadow:
+        0 0 20px rgba(168,207,255,.12),
+        0 0 40px rgba(200,183,255,.10);
+
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+#player-header{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-bottom:18px;
+
+}
+
+#playlist-toggle{
+
+    font-family:"Pretendard";
+
+    font-size:15px;
+
+    color:white;
+
+    opacity:.85;
+
+}
+
+/* ==========================================
+   Content
+========================================== */
+
+#player-content{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:24px;
+
+}
+
+/* ==========================================
+   Album Cover
+========================================== */
+
+#album-cover{
+
+    width:120px;
+    height:120px;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.06);
+
+    flex-shrink:0;
+
+}
+
+#cover-image{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+/* ==========================================
+   Music Info
+========================================== */
+
+#music-info{
+
+    flex:1;
+
+}
+
+#music-title{
+
+    font-family:"Pretendard";
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+#music-artist{
+
+    margin-top:4px;
+
+    font-size:15px;
+
+    color:rgba(255,255,255,.65);
+
+}
+
+/* ==========================================
+   Progress
+========================================== */
+
+#progress-container{
+
+    position:relative;
+
+    margin-top:20px;
+
+    width:100%;
+    height:5px;
+
+    border-radius:99px;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+#progress-fill{
+
+    width:35%;
+
+    height:100%;
+
+    border-radius:99px;
+
+    background:linear-gradient(
+        90deg,
+        #A8CFFF,
+        #C8B7FF
+    );
+
+}
+
+#progress-thumb{
+
+    position:absolute;
+
+    left:35%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:13px;
+    height:13px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+/* ==========================================
+   Bottom
+========================================== */
+
+#player-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:22px;
+
+}
+
+/* ==========================================
+   Volume
+========================================== */
+
+#volume-container{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+#volume-bar{
+
+    width:120px;
+    height:5px;
+
+    border-radius:99px;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+#volume-fill{
+
+    width:75%;
+
+    height:100%;
+
+    border-radius:99px;
+
+    background:white;
+
+}
+
+/* ==========================================
+   Controls
+========================================== */
+
+#controls{
+
+    display:flex;
+
+    gap:14px;
+
+}
+
+#controls button{
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.10);
+
+}
+
+#controls button:hover{
+
+    transform:scale(1.08);
+
+}

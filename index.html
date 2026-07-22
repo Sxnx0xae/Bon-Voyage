@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bon Voyage</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/clock.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/playlist.css">
+    <link rel="stylesheet" href="css/animation.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         Background
+    ========================== -->
+
+    <video id="background-video" autoplay muted loop playsinline>
+        <source src="assets/background/background.mp4" type="video/mp4">
+    </video>
+
+    <div id="background-overlay"></div>
+
+    <!-- =========================
+         Clock
+    ========================== -->
+
+    <section id="clock-container">
+
+        <canvas id="visualizer"></canvas>
+
+        <div id="clock">
+
+            <div id="clock-time">
+                00:00
+            </div>
+
+            <div id="clock-date">
+                2026.07.22
+            </div>
+
+            <div id="clock-weekday">
+                Wednesday
+            </div>
+
+        </div>
+
+        <button id="player-toggle">
+
+            ♪
+
+        </button>
+
+    </section>
+
+    <!-- =========================
+         Music Player
+    ========================== -->
+
+    <section id="player-container">
+
+        <div id="player-header">
+
+            <button id="playlist-toggle">
+
+                ☰ Playlist
+
+            </button>
+
+        </div>
+
+        <div id="player-content">
+
+    <div id="album-cover">
+
+        <img
+            id="cover-image"
+            alt="Album Cover">
+
+    </div>
+
+    <div id="music-info">
+
+        <div id="music-title">
+
+            No Music
+
+        </div>
+
+        <div id="music-artist">
+
+            No music selected
+
+        </div>
+
+        <div id="progress-container">
+
+            <div id="progress-fill"></div>
+
+            <div id="progress-thumb"></div>
+
+        </div>
+
+        <div id="player-bottom">
+
+            <div id="volume-container">
+
+                <span id="volume-icon">
+
+                    🔊
+
+                </span>
+
+                <div id="volume-bar">
+
+                    <div id="volume-fill"></div>
+
+                </div>
+
+            </div>
+
+            <div id="controls">
+
+                <button id="shuffle-btn"></button>
+
+                <button id="prev-btn"></button>
+
+                <button id="play-btn"></button>
+
+                <button id="next-btn"></button>
+
+                <button id="repeat-btn"></button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </section>
+
+    <!-- =========================
+         Playlist
+    ========================== -->
+
+    <aside id="playlist-panel">
+
+    <div id="playlist-title">
+
+        Playlist
+
+    </div>
+
+    <div id="playlist-list">
+
+    </div>
+
+    </aside>
+
+    <!-- JS -->
+
+    <script src="js/clock.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/playlist.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/wallpaper.js"></script>
+
+</body>
+
+</html>
