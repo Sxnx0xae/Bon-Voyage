@@ -23,9 +23,21 @@
          Background
     ========================== -->
 
-    <video id="background-video" autoplay muted loop playsinline>
-        <source src="assets/background/background.mp4" type="video/mp4">
-    </video>
+    <video
+    id="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+>
+    <source
+        src="./assets/background/background.mp4"
+        type="video/mp4"
+    >
+
+    브라우저가 배경 영상을 지원하지 않습니다.
+</video>
 
     <div id="background-overlay"></div>
 
@@ -65,89 +77,134 @@
          Music Player
     ========================== -->
 
-    <section id="player-container">
+    <!-- =========================
+     Music Player
+========================== -->
 
-        <div id="player-header">
+<section id="player-container" class="is-hidden">
 
-            <button id="playlist-toggle">
+    <div id="player-header">
 
-                ☰ Playlist
-
-            </button>
-
-        </div>
-
-        <div id="player-content">
-
-    <div id="album-cover">
-
-        <img
-            id="cover-image"
-            alt="Album Cover">
+        <button
+            id="playlist-toggle"
+            type="button"
+            aria-label="플레이리스트 열기"
+        >
+            ☰ Playlist
+        </button>
 
     </div>
 
-    <div id="music-info">
+    <div id="player-content">
 
-        <div id="music-title">
+        <!-- Album Cover -->
 
-            No Music
+        <div id="album-cover">
 
-        </div>
-
-        <div id="music-artist">
-
-            No music selected
-
-        </div>
-
-        <div id="progress-container">
-
-            <div id="progress-fill"></div>
-
-            <div id="progress-thumb"></div>
+            <img
+                id="cover-image"
+                alt="Album Cover"
+            >
 
         </div>
 
-        <div id="player-bottom">
+        <!-- Music Information -->
 
-            <div id="volume-container">
+        <div id="music-info">
 
-                <span id="volume-icon">
+            <div id="music-title">
+                No Music
+            </div>
 
-                    🔊
+            <div id="music-artist">
+                Wuthering Waves OST
+            </div>
 
-                </span>
+            <!-- Progress -->
 
-                <div id="volume-bar">
+            <div id="progress-section">
 
-                    <div id="volume-fill"></div>
+                <div id="progress-container">
+
+                    <div id="progress-fill"></div>
+
+                    <div id="progress-thumb"></div>
+
+                </div>
+
+                <div id="time-container">
+
+                    <span id="current-time">
+                        00:00
+                    </span>
+
+                    <span id="duration">
+                        00:00
+                    </span>
 
                 </div>
 
             </div>
 
-            <div id="controls">
+            <!-- Controls and Volume -->
 
-                <button id="shuffle-btn"></button>
+            <div id="player-bottom">
 
-                <button id="prev-btn"></button>
+                <div id="controls">
 
-                <button id="play-btn"></button>
+                    <button
+                        id="shuffle-btn"
+                        type="button"
+                        aria-label="셔플"
+                    ></button>
 
-                <button id="next-btn"></button>
+                    <button
+                        id="prev-btn"
+                        type="button"
+                        aria-label="이전 곡"
+                    ></button>
 
-                <button id="repeat-btn"></button>
+                    <button
+                        id="play-btn"
+                        type="button"
+                        aria-label="재생"
+                    ></button>
+
+                    <button
+                        id="next-btn"
+                        type="button"
+                        aria-label="다음 곡"
+                    ></button>
+
+                    <button
+                        id="repeat-btn"
+                        type="button"
+                        aria-label="반복 재생"
+                    ></button>
+
+                </div>
+
+                <div id="volume-container">
+
+                    <span id="volume-icon">
+                        🔊
+                    </span>
+
+                    <div id="volume-bar">
+
+                        <div id="volume-fill"></div>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
+            </div>
+
     </div>
-
-</div>
-
-    </section>
 
     <!-- =========================
          Playlist
@@ -155,17 +212,35 @@
 
     <aside id="playlist-panel">
 
-    <div id="playlist-title">
+        <div id="playlist-header">
 
-        Playlist
+            <div>
 
-    </div>
+                <div id="playlist-title">
+                    Playlist
+                </div>
 
-    <div id="playlist-list">
+                <div id="playlist-track-count">
+                    0 Tracks
+                </div>
 
-    </div>
+            </div>
+
+            <button
+                id="playlist-close"
+                type="button"
+                aria-label="플레이리스트 닫기"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <div id="playlist-list"></div>
 
     </aside>
+
+</section>
 
     <!-- JS -->
 

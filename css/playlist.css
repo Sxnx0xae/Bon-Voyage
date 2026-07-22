@@ -2,99 +2,1051 @@
    Playlist Panel
 ========================================== */
 
-#playlist-panel{
+#playlist-panel {
+    position: absolute;
 
-    position:fixed;
+    left: calc(100% + 18px);
+    bottom: 0;
 
-    right:40px;
-    top:50%;
+    width: 370px;
+    height: 100%;
 
-    transform:translateY(-50%) translateX(120%);
+    padding: 22px;
 
-    width:360px;
-    height:640px;
+    box-sizing: border-box;
 
-    background:rgba(255,255,255,.08);
+    overflow: hidden;
 
-    backdrop-filter:blur(22px);
-    -webkit-backdrop-filter:blur(22px);
+    background:
+        radial-gradient(
+            circle at 20% 15%,
+            rgba(135, 103, 220, 0.14),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(36, 34, 79, 0.96),
+            rgba(21, 20, 51, 0.96)
+        );
 
-    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
 
-    border-radius:28px;
+    border:
+        1px solid rgba(170, 142, 255, 0.4);
+
+    border-radius: 28px;
 
     box-shadow:
-        0 0 20px rgba(168,207,255,.12),
-        0 0 40px rgba(200,183,255,.10);
+        0 0 18px rgba(177, 140, 255, 0.16),
+        0 0 42px rgba(111, 78, 198, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
-    transition:.35s ease;
-
-    overflow:hidden;
-
-}
-
-/* 열렸을 때 */
-
-#playlist-panel.open{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
     transform:
-        translateY(-50%)
-        translateX(0);
+        translateX(-24px)
+        scale(0.98);
+
+    transform-origin: left center;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+
+    z-index: 20;
+}
+
+#playlist-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform:
+        translateX(0)
+        scale(1);
+}
+
+/* ==========================================
+   Playlist Header
+========================================== */
+
+#playlist-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 46px;
+
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid rgba(214, 189, 255, 0.16);
+}
+
+#playlist-title {
+    font-family: "Pretendard", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+
+    color: var(--text-main);
+
+    text-shadow:
+        0 0 12px rgba(177, 140, 255, 0.24);
+}
+
+#playlist-track-count {
+    margin-top: 3px;
+
+    font-family: "Pretendard", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+
+    color: var(--text-sub);
+}
+
+/* ==========================================
+   Playlist Close Button
+========================================== */
+
+#playlist-close {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border:
+        1px solid rgba(214, 189, 255, 0.25);
+
+    border-radius: 50%;
+
+    background:
+        rgba(177, 140, 255, 0.08);
+
+    color: var(--text-main);
+
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+#playlist-close:hover {
+    color: #ffffff;
+
+    background:
+        rgba(177, 140, 255, 0.2);
+
+    border-color:
+        var(--accent-light);
+
+    box-shadow:
+        0 0 12px rgba(177, 140, 255, 0.38);
+
+    transform: rotate(90deg);
+}
+
+/* ==========================================
+   Playlist List
+========================================== */
+
+#playlist-list {
+    height: calc(100% - 61px);
+
+    margin-top: 14px;
+    padding-right: 7px;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        rgba(177, 140, 255, 0.65)
+        rgba(255, 255, 255, 0.06);
+}
+
+#playlist-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#playlist-list::-webkit-scrollbar-track {
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+}
+
+#playlist-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--accent-light),
+            var(--accent-strong)
+        );
+
+    box-shadow:
+        0 0 8px var(--glow);
+}
+
+/* ==========================================
+   Playlist Items
+========================================== */
+
+.playlist-item {
+    display: grid;
+
+    grid-template-columns:
+        34px
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 10px 12px;
+    margin-bottom: 5px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid transparent;
+
+    border-radius: 14px;
+
+    background:
+        transparent;
+
+    color: var(--text-main);
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.playlist-item:hover {
+    background:
+        rgba(177, 140, 255, 0.1);
+
+    border-color:
+        rgba(214, 189, 255, 0.16);
+
+    transform:
+        translateX(3px);
+}
+
+.playlist-item.is-active {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(177, 140, 255, 0.22),
+            rgba(177, 140, 255, 0.07)
+        );
+
+    border-color:
+        rgba(214, 189, 255, 0.42);
+
+    box-shadow:
+        0 0 13px rgba(177, 140, 255, 0.18),
+        inset 3px 0 0 var(--accent-light);
+}
+
+.playlist-item-number {
+    font-family: "Pretendard", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--text-sub);
+
+    text-align: center;
+}
+
+.playlist-item.is-active .playlist-item-number {
+    color: var(--accent-light);
+
+    text-shadow:
+        0 0 9px var(--glow);
+}
+
+.playlist-item.is-active .playlist-item-title {
+    color: var(--accent-light);
+
+    text-shadow:
+        0 0 10px rgba(177, 140, 255, 0.42);
+}
+
+.playlist-item.is-active .playlist-item-artist {
+    color: #d8cdf3;
+}
+
+.playlist-item-info {
+    min-width: 0;
+}
+
+.playlist-item-title {
+    overflow: hidden;
+
+    font-family: "Pretendard", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    color: inherit;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.playlist-item-artist {
+    overflow: hidden;
+
+    margin-top: 3px;
+
+    font-family: "Pretendard", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    color: var(--text-sub);
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================
+   Toggle Active State
+========================================== */
+
+#playlist-toggle.is-active {
+    color: var(--accent-light);
+
+    text-shadow:
+        0 0 10px var(--glow);
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 1200px) {
+
+    #playlist-panel {
+        width: min(340px, calc(100vw - 40px));
+    }
 
 }
 
-/* 제목 */
+@media (max-width: 850px) {
 
-#playlist-title{
+    #playlist-panel {
+        position: fixed;
 
-    padding:22px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
 
-    font-size:22px;
+        width: auto;
+        height: min(420px, calc(100vh - 40px));
 
-    font-weight:700;
+        transform:
+            translateY(24px)
+            scale(0.98);
+    }
 
-}
-
-/* 리스트 */
-
-#playlist-list{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:10px;
-
-    padding:0 18px 18px;
-
-    overflow-y:auto;
-
-    height:calc(100% - 70px);
+    #playlist-panel.is-open {
+        transform:
+            translateY(0)
+            scale(1);
+    }
 
 }
 
-/* 한 곡 */
+#player-container.is-hidden #playlist-panel {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
-.playlist-item{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:14px;
-
-    padding:12px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,.05);
-
-    transition:.2s;
-
+    transform:
+        translateX(-24px)
+        scale(0.98);
 }
 
-.playlist-item:hover{
+/* ==========================================
+   Playlist Album Groups
+========================================== */
 
-    background:rgba(255,255,255,.10);
+.playlist-album-group {
+    position: relative;
 
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+.playlist-album-group:last-child {
+    margin-bottom: 8px;
+}
+
+.playlist-album-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding:
+        8px
+        12px
+        10px;
+
+    margin: 0 0 5px;
+
+    border: 0;
+    border-radius: 10px;
+
+    color: inherit;
+
+    font: inherit;
+    text-align: left;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.playlist-album-header:hover {
+    background:
+        rgba(177, 140, 255, 0.055);
+}
+
+.playlist-album-header:focus-visible {
+    outline: none;
+
+    background:
+        rgba(177, 140, 255, 0.08);
+
+    box-shadow:
+        inset 0 0 0 1px
+        rgba(177, 140, 255, 0.28);
+}
+
+.playlist-album-info {
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    min-width: 0;
+}
+
+.playlist-album-title {
+    max-width: 240px;
+
+    overflow: hidden;
+
+    color:
+        var(
+            --accent-light,
+            #d6bdff
+        );
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    letter-spacing: 0.02em;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 12px
+        rgba(177, 140, 255, 0.25);
+}
+
+.playlist-album-count {
+    margin-top: 2px;
+
+    color:
+        var(
+            --text-sub,
+            #c4b2e8
+        );
+
+    font-size: 10px;
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    opacity: 0.7;
+}
+
+.playlist-album-line {
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(177, 140, 255, 0.42),
+            rgba(177, 140, 255, 0.08),
+            transparent
+        );
+}
+
+.playlist-album-tracks {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+}
+
+/* 첫 번째 앨범 위쪽 여백 조정 */
+
+.playlist-album-group:first-child
+.playlist-album-header {
+    padding-top: 2px;
+}
+
+/* 앨범 사이 은은한 구분 */
+
+.playlist-album-group
++ .playlist-album-group {
+    padding-top: 4px;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.035);
+}
+
+/* ==========================================
+   Playlist Search
+========================================== */
+
+.playlist-search {
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 100%;
+
+    padding:
+        4px
+        12px
+        12px;
+}
+
+.playlist-search-field {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 38px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(177, 140, 255, 0.2);
+
+    border-radius: 12px;
+
+    background:
+        rgba(33, 27, 72, 0.42);
+
+    box-shadow:
+        inset
+        0 1px 0
+        rgba(255, 255, 255, 0.045);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.playlist-search-field:hover {
+    border-color:
+        rgba(177, 140, 255, 0.34);
+
+    background:
+        rgba(42, 33, 88, 0.52);
+}
+
+.playlist-search-field:focus-within {
+    border-color:
+        rgba(177, 140, 255, 0.65);
+
+    background:
+        rgba(47, 37, 94, 0.62);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(177, 140, 255, 0.08),
+        0 0 18px
+        rgba(149, 105, 255, 0.12);
+}
+
+.playlist-search-icon {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin-left: 12px;
+
+    fill: none;
+
+    stroke:
+        var(
+            --text-sub,
+            #c4b2e8
+        );
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    opacity: 0.72;
+
+    transition:
+        stroke 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.playlist-search-field:focus-within
+.playlist-search-icon {
+    stroke:
+        var(
+            --accent-light,
+            #d6bdff
+        );
+
+    opacity: 1;
+}
+
+.playlist-search-input {
+    flex: 1;
+
+    min-width: 0;
+    height: 100%;
+
+    padding:
+        0
+        9px;
+
+    border: 0;
+    outline: 0;
+
+    color:
+        var(
+            --text-main,
+            #f7f3ff
+        );
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    background: transparent;
+
+    appearance: none;
+}
+
+.playlist-search-input::placeholder {
+    color:
+        var(
+            --text-sub,
+            #c4b2e8
+        );
+
+    opacity: 0.55;
+}
+
+.playlist-search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.playlist-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 26px;
+    height: 26px;
+
+    margin-right: 6px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    color:
+        var(
+            --text-sub,
+            #c4b2e8
+        );
+
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+
+    background:
+        rgba(255, 255, 255, 0.055);
+
+    cursor: pointer;
+
+    opacity: 0.78;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.playlist-search-clear:hover {
+    color:
+        var(
+            --text-main,
+            #f7f3ff
+        );
+
+    background:
+        rgba(177, 140, 255, 0.2);
+
+    opacity: 1;
+
+    transform:
+        rotate(90deg);
+}
+
+.playlist-search-clear:active {
+    transform:
+        rotate(90deg)
+        scale(0.9);
+}
+
+.playlist-search-clear[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   Empty Search Result
+========================================== */
+
+.playlist-search-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding:
+        30px
+        16px
+        22px;
+
+    text-align: center;
+}
+
+.playlist-search-empty[hidden] {
+    display: none;
+}
+
+.playlist-search-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 10px;
+
+    border:
+        1px solid
+        rgba(177, 140, 255, 0.24);
+
+    border-radius: 50%;
+
+    color:
+        var(
+            --accent-light,
+            #d6bdff
+        );
+
+    font-size: 18px;
+
+    background:
+        rgba(177, 140, 255, 0.08);
+
+    box-shadow:
+        0 0 20px
+        rgba(149, 105, 255, 0.08);
+}
+
+.playlist-search-empty-title {
+    color:
+        var(
+            --text-main,
+            #f7f3ff
+        );
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.playlist-search-empty-text {
+    margin-top: 4px;
+
+    color:
+        var(
+            --text-sub,
+            #c4b2e8
+        );
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    opacity: 0.65;
+}
+
+/* 검색으로 숨겨진 요소 */
+
+.playlist-item[hidden],
+.playlist-album-group[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   Playlist Album Collapse
+========================================== */
+
+.playlist-album-chevron {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    fill: none;
+
+    stroke:
+        var(
+            --accent-light,
+            #d6bdff
+        );
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    opacity: 0.72;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.playlist-album-header:hover
+.playlist-album-chevron {
+    opacity: 1;
+}
+
+/* 기본 상태에서는 곡 목록 표시 */
+
+.playlist-album-tracks {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+}
+
+/* 접힌 앨범만 곡 목록 숨김 */
+
+.playlist-album-group.is-collapsed:not(.is-searching)
+.playlist-album-tracks {
+    display: none;
+}
+
+/* 접혔을 때 화살표 회전 */
+
+.playlist-album-group.is-collapsed:not(.is-searching)
+.playlist-album-chevron {
+    transform:
+        rotate(-90deg);
+}
+
+.playlist-album-group.is-collapsed:not(.is-searching)
+.playlist-album-header {
+    margin-bottom: 0;
+}
+
+/* 검색 중에는 항상 펼쳐진 모습 */
+
+.playlist-album-group.is-searching
+.playlist-album-tracks {
+    display: flex;
+}
+
+.playlist-album-group.is-searching
+.playlist-album-chevron {
+    transform:
+        rotate(0deg);
+}
+
+/* ==========================================
+   Current Song Progress
+========================================== */
+
+.playlist-item {
+    --playlist-progress: 0%;
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+}
+
+.playlist-item::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    width: var(--playlist-progress);
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(177, 140, 255, 0.17),
+            rgba(214, 189, 255, 0.06)
+        );
+
+    box-shadow:
+        inset -1px 0 0
+        rgba(214, 189, 255, 0.2);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    transition:
+        width 0.18s linear,
+        opacity 0.2s ease;
+}
+
+.playlist-item.is-active::before {
+    opacity: 1;
+}
+
+.playlist-item-number,
+.playlist-item-info {
+    position: relative;
+
+    z-index: 1;
+}
+
+/* ==========================================
+   Playlist Scrollbar
+========================================== */
+
+#playlist-list {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(177, 140, 255, 0.55)
+        rgba(255, 255, 255, 0.04);
+}
+
+#playlist-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+#playlist-list::-webkit-scrollbar-track {
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.035);
+}
+
+#playlist-list::-webkit-scrollbar-thumb {
+    border:
+        2px solid transparent;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(214, 189, 255, 0.72),
+            rgba(149, 105, 255, 0.58)
+        );
+
+    background-clip:
+        padding-box;
+
+    box-shadow:
+        0 0 8px
+        rgba(177, 140, 255, 0.35);
+}
+
+#playlist-list::-webkit-scrollbar-thumb:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(235, 220, 255, 0.9),
+            rgba(177, 140, 255, 0.8)
+        );
+
+    background-clip:
+        padding-box;
 }
